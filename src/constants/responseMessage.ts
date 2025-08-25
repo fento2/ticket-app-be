@@ -59,7 +59,7 @@ export enum ErrorMessage {
   CACHE_CONNECTION_ERROR = "Cache connection error",
 }
 
-export enum ResponseMessage {
+export enum resMessage {
   SUCCESS = "Success",
   CREATED = "Created successfully",
   UPDATED = "Updated successfully",

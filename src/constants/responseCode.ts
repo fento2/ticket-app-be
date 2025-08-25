@@ -1,4 +1,4 @@
-export enum responseCode {
+export enum resCode {
   // Success
   OK = 200, // sukses request
   CREATED = 201, // data berhasil dibuat

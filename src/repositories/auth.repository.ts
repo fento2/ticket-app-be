@@ -65,6 +65,12 @@ class AuthRepository {
       return null;
     });
   };
+  verifyEmail = async (id: number) => {
+    return await prisma.user.update({
+      where: { id },
+      data: { isVerified: true },
+    });
+  };
 }
 
 export default AuthRepository;

@@ -1,5 +1,5 @@
 import { ErrorMessage } from "../constants/responseMessage";
-import { responseCode } from "../constants/responseCode";
+import { resCode } from "../constants/responseCode";
 import { ISignUpDto } from "../dto/auth.dto";
 import AppError from "../errors/appError";
 import AuthRepository from "../repositories/auth.repository";
@@ -17,7 +17,7 @@ class AuthService {
     if (!result) {
       throw new AppError(
         ErrorMessage.CREATE_FAILED,
-        responseCode.INTERNAL_SERVER_ERROR
+        resCode.INTERNAL_SERVER_ERROR
       );
     }
     const { newUser, role } = result;

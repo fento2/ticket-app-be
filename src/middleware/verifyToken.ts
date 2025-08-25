@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import AppError from "../errors/appError";
 import { ErrorMessage } from "../constants/responseMessage";
-import { responseCode } from "../constants/responseCode";
+import { resCode } from "../constants/responseCode";
 import { verify } from "jsonwebtoken";
 
 export const verifyToken = async (
@@ -10,24 +10,18 @@ export const verifyToken = async (
   next: NextFunction
 ) => {
   try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      throw new AppError(
-        ErrorMessage.TOKEN_NOT_PROVIDED,
-        responseCode.UNAUTHORIZED
-      );
-    }
-    const token = authHeader.split(" ")[1];
+    const token = req.cookies.rememberMe;
     if (!token) {
-      throw new AppError(ErrorMessage.INVALID_TOKEN, responseCode.UNAUTHORIZED);
+      throw new AppError(ErrorMessage.INVALID_TOKEN, resCode.UNAUTHORIZED);
     }
     if (!process.env.TOKEN_KEY) {
       throw new AppError(
         ErrorMessage.SERVER_MISSING_SECRET_KEY,
-        responseCode.INTERNAL_SERVER_ERROR
+        resCode.INTERNAL_SERVER_ERROR
       );
     }
     const checkToken = verify(token, process.env.TOKEN_KEY);
+
     res.locals.decript = checkToken;
     next();
   } catch (error) {

@@ -1,9 +1,9 @@
 import { Response } from "express";
 
-export const sendResponse = <T>(
+export const sendRes = <T>(
   res: Response,
-  statusCode: number,
   message: string,
+  statusCode: number,
   data?: T,
   token?: string
 ) => {

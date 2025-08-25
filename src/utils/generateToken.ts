@@ -1,6 +1,6 @@
 import { sign } from "jsonwebtoken";
 import { ErrorMessage } from "../constants/responseMessage";
-import { responseCode } from "../constants/responseCode";
+import { resCode } from "../constants/responseCode";
 import AppError from "../errors/appError";
 import { RoleName } from "../../prisma/generated/prisma";
 
@@ -17,7 +17,7 @@ export const generateToken = (
   if (!process.env.TOKEN_KEY) {
     throw new AppError(
       ErrorMessage.SERVER_MISSING_SECRET_KEY,
-      responseCode.INTERNAL_SERVER_ERROR
+      resCode.INTERNAL_SERVER_ERROR
     );
   }
   return sign(objectToken, process.env.TOKEN_KEY, { expiresIn });
