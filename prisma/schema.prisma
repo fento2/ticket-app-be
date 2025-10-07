@@ -32,13 +32,15 @@ model User {
 
   // Relations
   userRoles     UserRole[]
-  organization  Organization // sisi pasangan, cukup tulis relasi
+  organization  Organization? // sisi pasangan, cukup tulis relasi
   transactions  Transaction[]
   reviews       Review[]
-  referralsMade Referral[]    @relation("Referrer")
-  referralsGot  Referral?     @relation("Referred")
+  referralsMade Referral[]     @relation("Referrer")
+  referralsGot  Referral?      @relation("Referred")
   coupons       Coupon[]
   points        Point[]
+  refreshToken  RefreshToken[]
+  cart          Cart[]
 }
 
 model RefreshToken {
@@ -143,8 +145,8 @@ model Country {
 model Province {
   id        Int      @id @default(autoincrement())
   name      String
-  countryId String
   country   Country  @relation(fields: [countryId], references: [id])
+  countryId Int
   cities    City[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -153,8 +155,8 @@ model Province {
 model City {
   id         Int      @id @default(autoincrement())
   name       String
-  provinceId String
   province   Province @relation(fields: [provinceId], references: [id])
+  provinceId Int
   events     Event[]
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
@@ -202,7 +204,8 @@ model TicketType {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  orderItems OrderItem[]
+  orderItems TransactionItem[]
+  cartItem   CartItem[]
 }
 
 model Voucher {
