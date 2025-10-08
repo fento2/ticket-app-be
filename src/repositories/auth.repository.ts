@@ -1,12 +1,12 @@
 import { prisma } from "../config/prisma";
-import { ISignUpDto } from "../dto/auth.dto";
 import { generateReferral } from "../utils/generateReferral";
 import { hashPassword } from "../utils/hashPassword";
 import dayjs from "dayjs";
 import { PointType, RoleName } from "../../prisma/generated/prisma";
+import { SignUpInput } from "../middleware/validation/auth.validation";
 
 class AuthRepository {
-  createUser = async (data: ISignUpDto) => {
+  createUser = async (data: SignUpInput) => {
     return await prisma.$transaction(async (tx) => {
       const { addReferral, ...userData } = data;
       const newUser = await tx.user.create({
@@ -69,6 +69,18 @@ class AuthRepository {
     return await prisma.user.update({
       where: { id },
       data: { isVerified: true },
+    });
+  };
+  findUserByEmail = async (email: string) => {
+    return await prisma.user.findUnique({
+      where: {
+        email,
+      },
+    });
+  };
+  findUserByUsername = async (username: string) => {
+    return await prisma.user.findUnique({
+      where: { username },
     });
   };
 }

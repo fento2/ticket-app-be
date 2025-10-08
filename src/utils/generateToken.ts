@@ -1,13 +1,13 @@
 import { sign } from "jsonwebtoken";
-import { ErrorMessage } from "../constants/responseMessage";
+import { resMessage } from "../constants/responseMessage";
 import { resCode } from "../constants/responseCode";
 import AppError from "../errors/appError";
-import { RoleName } from "../../prisma/generated/prisma";
 
 interface IObjectToken {
   id: number;
+  email: string;
+  username: string;
   isVerified: boolean;
-  role: RoleName;
 }
 type TimeUnit = `${number}${"s" | "m" | "h" | "d" | "w" | "y"}`;
 export const generateToken = (
@@ -16,7 +16,7 @@ export const generateToken = (
 ) => {
   if (!process.env.TOKEN_KEY) {
     throw new AppError(
-      ErrorMessage.SERVER_MISSING_SECRET_KEY,
+      resMessage.SERVER_MISSING_SECRET_KEY,
       resCode.INTERNAL_SERVER_ERROR
     );
   }

@@ -2,12 +2,13 @@ import dotenv from "dotenv";
 dotenv.config();
 import cors from "cors";
 import express, { Application, NextFunction, Request, Response } from "express";
-import errorController from "./errors/error.controller";
+import errorCallback from "./errors/errorCallback";
 import AuthRouter from "./routers/auth.router";
 import cookieParse from "cookie-parser";
 import { resCode } from "./constants/responseCode";
-import { ErrorMessage } from "./constants/responseMessage";
+import { resMessage } from "./constants/responseMessage";
 import AppError from "./errors/appError";
+import redisClient from "./config/redisClient";
 const PORT: string = process.env.PORT || "8181";
 
 class App {
@@ -18,6 +19,7 @@ class App {
     this.configure();
     this.route();
     this.errorHandler();
+    this.connectRedis();
   }
 
   private configure = (): void => {
@@ -38,18 +40,25 @@ class App {
     });
     this.app.use("/auth", authRouter.getRouter());
     this.app.use((req: Request, res: Response, next: NextFunction) => {
-      throw new AppError(ErrorMessage.NOT_FOUND, resCode.BAD_REQUEST);
+      throw new AppError(resMessage.NOT_FOUND, resCode.BAD_REQUEST);
     });
   };
 
   private errorHandler = (): void => {
-    this.app.use(errorController);
+    this.app.use(errorCallback);
+  };
+  private connectRedis = async () => {
+    try {
+      await redisClient.connect();
+      console.log("Redis connected");
+    } catch (error) {
+      console.log(error);
+      process.exit(1); // hentikan server kalau Redis gagal
+    }
   };
   start = (): void => {
     this.app.listen(PORT, () => {
-      this.app.listen(PORT, () => {
-        console.log(`Server is running on http://localhost:${PORT}`);
-      });
+      console.log(`Server is running on http://localhost:${PORT}`);
     });
   };
 }

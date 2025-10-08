@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import AppError from "./appError";
 import { resCode } from "../constants/responseCode";
 
-const errorController = (
+const errorCallback = (
   error: unknown,
   req: Request,
   res: Response,
@@ -25,4 +25,4 @@ const errorController = (
     },
   });
 };
-export default errorController;
+export default errorCallback;
