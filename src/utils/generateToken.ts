@@ -6,7 +6,6 @@ import AppError from "../errors/appError";
 interface IObjectToken {
   id: number;
   email: string;
-  username: string;
   isVerified: boolean;
 }
 type TimeUnit = `${number}${"s" | "m" | "h" | "d" | "w" | "y"}`;

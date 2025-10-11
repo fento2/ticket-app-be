@@ -8,12 +8,8 @@ export const validatorSchema =
     try {
       const result = schema.safeParse(req.body);
       if (!result.success) {
-        // ambil semua error messages
-        const messages = result.error.issues.map((i) => i.message).join(", ");
-        throw new AppError(messages, resCode.BAD_REQUEST);
+        throw new AppError(result.error.issues as any, resCode.BAD_REQUEST);
       }
-
-      // simpan data yang sudah di-parse ke res.locals.data
       res.locals.data = result.data;
       next();
     } catch (error) {

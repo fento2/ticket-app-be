@@ -3,7 +3,7 @@ import { generateReferral } from "../utils/generateReferral";
 import { hashPassword } from "../utils/hashPassword";
 import dayjs from "dayjs";
 import { PointType, RoleName } from "../../prisma/generated/prisma";
-import { SignUpInput } from "../middleware/validation/auth.validation";
+import { SignUpInput } from "../middleware/validations/auth.validation";
 
 class AuthRepository {
   createUser = async (data: SignUpInput) => {

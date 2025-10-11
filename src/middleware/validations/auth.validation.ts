@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const signUpSchema = z.object({
-  firstName: z.string().min(1, "First name is required"), // wajib
-  lastName: z.string().optional(), // opsional
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().optional(),
   username: z
     .string()
     .min(4, "Username must be at least 4 characters long")
@@ -18,4 +18,6 @@ export const signUpSchema = z.object({
 });
 export type SignUpInput = z.infer<typeof signUpSchema>;
 
-export const emailSchema = z.object({});
+export const emailSchema = z.object({
+  email: z.email("Invalid email address"),
+});

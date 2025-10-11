@@ -9,6 +9,7 @@ import { resCode } from "./constants/responseCode";
 import { resMessage } from "./constants/responseMessage";
 import AppError from "./errors/appError";
 import redisClient from "./config/redisClient";
+
 const PORT: string = process.env.PORT || "8181";
 
 class App {
@@ -36,17 +37,18 @@ class App {
     const authRouter = new AuthRouter();
 
     this.app.get("/", (req: Request, res: Response, next: NextFunction) => {
-      res.status(200).send("<h1>Test Tiket Backend</h1>");
+      return res.status(200).send("<h1>Test Tiket Backend</h1>");
     });
     this.app.use("/auth", authRouter.getRouter());
     this.app.use((req: Request, res: Response, next: NextFunction) => {
-      throw new AppError(resMessage.NOT_FOUND, resCode.BAD_REQUEST);
+      throw new AppError(resMessage.NOT_FOUND, resCode.NOT_FOUND);
     });
   };
 
   private errorHandler = (): void => {
     this.app.use(errorCallback);
   };
+
   private connectRedis = async () => {
     try {
       await redisClient.connect();
