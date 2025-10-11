@@ -1,4 +1,4 @@
-export enum ErrorMessage {
+export enum resMessage {
   // Auth & Token
   INVALID_TOKEN = "Invalid token",
   TOKEN_EXPIRED = "Token has expired",
@@ -15,16 +15,6 @@ export enum ErrorMessage {
   PASSWORD_TOO_WEAK = "Password too weak",
   PASSWORD_MISMATCH = "Passwords do not match",
   PROFILE_UPDATE_FAILED = "Failed to update profile",
-
-  // Validation
-  VALIDATION_ERROR = "Validation error",
-  MISSING_REQUIRED_FIELDS = "Missing required fields",
-  INVALID_INPUT = "Invalid input data",
-  INVALID_EMAIL_FORMAT = "Invalid email format",
-  INVALID_PHONE_NUMBER = "Invalid phone number",
-  FIELD_TOO_SHORT = "Input is too short",
-  FIELD_TOO_LONG = "Input is too long",
-  TOKEN_NOT_PROVIDED = "Token not provided",
 
   // Resource
   NOT_FOUND = "Resource not found",
@@ -57,16 +47,12 @@ export enum ErrorMessage {
   SERVER_MISSING_SECRET_KEY = "Server Missing Secret Key",
   DATABASE_CONNECTION_ERROR = "Database connection error",
   CACHE_CONNECTION_ERROR = "Cache connection error",
-}
+  ROUTE_NOT_FOUND = "Route not found",
 
-export enum resMessage {
   SUCCESS = "Success",
   CREATED = "Created successfully",
   UPDATED = "Updated successfully",
   DELETED = "Deleted successfully",
-  NOT_FOUND = "Data not found",
-  UNAUTHORIZED = "Unauthorized",
-  FORBIDDEN = "Forbidden",
   BAD_REQUEST = "Bad request",
   SERVER_ERROR = "Internal server error",
 }

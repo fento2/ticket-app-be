@@ -1,13 +1,12 @@
 import { Response } from "express";
 
-export const sendRes = <T>(
+export const sendResponse = <T>(
   res: Response,
   message: string,
   statusCode: number,
-  data?: T,
-  token?: string
+  data?: T
 ) => {
   return res.status(statusCode).json({
-    result: { success: true, message, data, token },
+    result: { success: true, message, data },
   });
 };
