@@ -1,7 +1,7 @@
 import { customAlphabet } from "nanoid";
 import { prisma } from "../config/prisma";
 
-const nanoid = customAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 6);
+const nanoid = customAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 4);
 
 //funct generate referal
 export const generateReferral = async (username: string) => {

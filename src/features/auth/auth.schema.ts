@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const signUpSchema = z.object({
+const signUpSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().optional(),
   username: z
@@ -16,8 +16,24 @@ export const signUpSchema = z.object({
     .regex(/[^A-Za-z0-9]/, "Password must contain at least one symbol"),
   addReferral: z.string().optional(),
 });
-export type SignUpInput = z.infer<typeof signUpSchema>;
 
-export const emailSchema = z.object({
+const emailSchema = z.object({
   email: z.email("Invalid email address"),
 });
+
+const verifyOtpSchema = z.object({
+  otp: z.string().nonempty("otp required"),
+  sessionId: z.string().nonempty("sessionId required"),
+});
+
+const sessionIdSchema = z.object({
+  sessionId: z.uuid(),
+});
+
+type SignUpInput = z.infer<typeof signUpSchema>;
+type EmailInput = z.infer<typeof emailSchema>;
+type VerifyOtpInput = z.infer<typeof verifyOtpSchema>;
+type SessionIdInput = z.infer<typeof sessionIdSchema>;
+
+export { signUpSchema, emailSchema, verifyOtpSchema, sessionIdSchema };
+export type { SignUpInput, EmailInput, VerifyOtpInput, SessionIdInput };

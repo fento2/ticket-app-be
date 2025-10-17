@@ -1,4 +1,4 @@
-export enum resMessage {
+export enum ResMessage {
   // Auth & Token
   INVALID_TOKEN = "Invalid token",
   TOKEN_EXPIRED = "Token has expired",
@@ -6,6 +6,10 @@ export enum resMessage {
   FORBIDDEN = "Forbidden resource",
   LOGIN_REQUIRED = "Login required",
   REFRESH_TOKEN_EXPIRED = "Refresh token expired",
+  SESSION_EXPIRED_OR_NOT_FOUND = "Session expired or not found",
+  OTP_INVALID = "OTP invalid",
+  TOKEN_NOT_PROVIDED = "Token not provided",
+  TOKEN_NOT_FOUND = "Token not found",
 
   // User
   USER_NOT_FOUND = "User not found",

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import AppError from "./appError";
-import { resCode } from "../constants/responseCode";
+import { ResCode } from "../constants/responseCode";
 
 const errorCallback = (
   error: unknown,
@@ -18,7 +18,7 @@ const errorCallback = (
   }
   const message = error instanceof Error ? error.message : "Unknown Error";
 
-  return res.status(resCode.INTERNAL_SERVER_ERROR).json({
+  return res.status(ResCode.INTERNAL_SERVER_ERROR).json({
     result: {
       success: false,
       message,
@@ -26,3 +26,9 @@ const errorCallback = (
   });
 };
 export default errorCallback;
+
+const test: string = "5";
+
+let parse: number;
+
+parse = +test;

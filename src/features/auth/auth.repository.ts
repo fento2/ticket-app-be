@@ -1,9 +1,9 @@
-import { prisma } from "../config/prisma";
-import { generateReferral } from "../utils/generateReferral";
-import { hashPassword } from "../utils/hashPassword";
+import { prisma } from "../../config/prisma";
+import { generateReferral } from "../../utils/generateReferral";
+import { hashPassword } from "../../utils/hashPassword";
 import dayjs from "dayjs";
-import { PointType, RoleName } from "../../prisma/generated/prisma";
-import { SignUpInput } from "../middleware/validations/auth.validation";
+import { PointType, RoleName } from "../../../prisma/generated/prisma";
+import { SignUpInput } from "./auth.schema";
 
 class AuthRepository {
   createUser = async (data: SignUpInput) => {
