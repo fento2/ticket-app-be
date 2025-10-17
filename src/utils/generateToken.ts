@@ -1,6 +1,6 @@
 import { sign } from "jsonwebtoken";
-import { resMessage } from "../constants/responseMessage";
-import { resCode } from "../constants/responseCode";
+import { ResMessage } from "../constants/responseMessage";
+import { ResCode } from "../constants/responseCode";
 import AppError from "../errors/appError";
 
 interface IObjectToken {
@@ -15,8 +15,8 @@ export const generateToken = (
 ) => {
   if (!process.env.TOKEN_KEY) {
     throw new AppError(
-      resMessage.SERVER_MISSING_SECRET_KEY,
-      resCode.INTERNAL_SERVER_ERROR
+      ResMessage.SERVER_MISSING_SECRET_KEY,
+      ResCode.INTERNAL_SERVER_ERROR
     );
   }
   return sign(objectToken, process.env.TOKEN_KEY, { expiresIn });
